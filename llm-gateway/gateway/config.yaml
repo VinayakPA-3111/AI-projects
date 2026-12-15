@@ -1,0 +1,33 @@
+# LLM Gateway configuration — priority order = fallback order (lower = tried first)
+providers:
+  - name: llama3.2
+    model: llama3.2:3b
+    base_url: http://localhost:11434
+    priority: 1
+    timeout: 30
+    max_retries: 1
+    enabled: true
+
+  - name: qwen2.5
+    model: qwen2.5:3b
+    base_url: http://localhost:11434
+    priority: 2
+    timeout: 30
+    max_retries: 1
+    enabled: true
+
+  - name: gemma2
+    model: gemma2:2b
+    base_url: http://localhost:11434
+    priority: 3
+    timeout: 30
+    max_retries: 0
+    enabled: true
+
+circuit_breaker:
+  failure_threshold: 3      # consecutive failures before the provider is skipped
+  cooldown_seconds: 60      # how long it stays skipped before a probe is allowed
+
+retry:
+  backoff_base: 1.0         # seconds; delay = base * 2^attempt (capped at max_backoff)
+  max_backoff: 8.0

@@ -1,0 +1,17 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+env/
+
+# Generated indexes / runtime data
+chroma_db/
+*.log
+
+# Tooling
+.pytest_cache/
+.ipynb_checkpoints/
+.DS_Store
+Thumbs.db
